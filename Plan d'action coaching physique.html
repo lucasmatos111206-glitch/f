@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="color-scheme" content="dark">
+<title>Plan d'Action Personnalisé — Pierre</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --border: rgba(255,255,255,0.07);
+    --gold: #c9a84c;
+    --gold2: #e8c97a;
+    --text: #e8e4dd;
+    --muted: #7a7570;
+    --accent: rgba(201,168,76,0.12);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; background-color: #0a0a0a; }
+  body { background-color: #0a0a0a; color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; opacity: 0.4; }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 80px 24px 60px; position: relative; overflow: hidden; background-color: #0a0a0a; }
+  .hero::before { content: ''; position: absolute; top: -20%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%); pointer-events: none; }
+
+  .hero-label { font-size: 11px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 10vw, 88px); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 8px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 10vw, 88px); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; color: var(--gold2); margin-bottom: 40px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.5s; }
+  .hero-sub { font-size: 15px; color: var(--muted); max-width: 480px; line-height: 1.8; border-left: 1px solid var(--gold); padding-left: 20px; opacity: 0; animation: fadeUp 0.8s ease forwards 0.7s; }
+  .hero-date { margin-top: 48px; font-size: 11px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; opacity: 0; animation: fadeUp 0.8s ease forwards 0.9s; }
+
+  .scroll-hint { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeUp 0.8s ease forwards 1.2s; }
+  .scroll-hint span { font-size: 10px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollLine 2s ease-in-out infinite; }
+  @keyframes scrollLine { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  section { padding: 80px 24px; max-width: 720px; margin: 0 auto; background-color: #0a0a0a; }
+  .section-label { font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 5vw, 42px); font-weight: 300; line-height: 1.2; margin-bottom: 40px; letter-spacing: -0.01em; }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .divider { width: 100%; height: 1px; background-color: rgba(255,255,255,0.07); }
+
+  .bilan-grid { display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .bilan-item { background-color: #111111; padding: 24px; transition: background 0.3s; }
+  .bilan-item:hover { background-color: #161616; }
+  .bilan-item .label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .bilan-item p { font-size: 14px; color: var(--text); line-height: 1.7; opacity: 0.85; }
+
+  .obstacles-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+  .obstacle { background-color: #111111; padding: 28px 24px; display: grid; grid-template-columns: 48px 1fr; gap: 20px; align-items: start; transition: background 0.3s; cursor: default; }
+  .obstacle:hover { background-color: #161616; }
+  .obstacle-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: rgba(201,168,76,0.25); line-height: 1; padding-top: 2px; transition: color 0.3s; }
+  .obstacle:hover .obstacle-num { color: var(--gold); }
+  .obstacle-title { font-size: 13px; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 8px; color: var(--text); }
+  .obstacle-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  .axes-grid { display: flex; flex-direction: column; gap: 16px; }
+  .axe-card { border: 1px solid var(--border); background-color: #111111; padding: 28px; position: relative; overflow: hidden; transition: border-color 0.3s, background 0.3s; }
+  .axe-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--gold); transform: scaleY(0); transform-origin: bottom; transition: transform 0.4s ease; }
+  .axe-card:hover { border-color: rgba(201,168,76,0.3); background-color: #161616; }
+  .axe-card:hover::before { transform: scaleY(1); }
+  .axe-num { font-size: 10px; letter-spacing: 0.3em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  .axe-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; margin-bottom: 16px; line-height: 1.3; }
+  .axe-body { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  .plan-steps { display: flex; flex-direction: column; }
+  .plan-step { padding: 24px 0; border-bottom: 1px solid var(--border); }
+  .plan-step:last-child { border-bottom: none; }
+  .step-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+  .step-icon { width: 36px; height: 36px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+  .step-title { font-size: 14px; font-weight: 500; padding-top: 8px; }
+  .step-body { font-size: 13px; color: var(--muted); line-height: 1.7; padding-left: 52px; }
+  .step-tag { display: inline-block; margin-left: 52px; margin-top: 8px; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); background: var(--accent); padding: 4px 10px; }
+
+  .diff-section { background-color: #111111; padding: 80px 24px; }
+  .diff-inner { max-width: 720px; margin: 0 auto; background-color: #111111; }
+  .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); margin-top: 40px; }
+  .diff-item { background-color: #161616; padding: 24px 20px; }
+  .diff-item-title { font-size: 12px; font-weight: 500; color: var(--gold2); margin-bottom: 8px; letter-spacing: 0.05em; }
+  .diff-item p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .next-section { padding: 100px 24px; text-align: center; max-width: 600px; margin: 0 auto; }
+  .next-icon { width: 64px; height: 64px; border: 1px solid rgba(201,168,76,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 32px; font-size: 22px; }
+  .next-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 5vw, 40px); font-weight: 300; margin-bottom: 24px; line-height: 1.2; }
+  .next-body { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 40px; }
+  .next-box { border: 1px solid rgba(201,168,76,0.2); background-color: rgba(201,168,76,0.08); padding: 28px; text-align: left; font-size: 14px; line-height: 1.7; color: var(--text); opacity: 0.9; }
+
+  footer { background-color: #0a0a0a; border-top: 1px solid var(--border); padding: 40px 24px; text-align: center; font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    html, body { background-color: #0a0a0a; }
+    section { padding: 60px 20px; background-color: #0a0a0a; }
+    .hero { padding: 100px 20px 60px; background-color: #0a0a0a; }
+    .diff-section { padding: 60px 20px; background-color: #111111; }
+    .diff-inner { background-color: #111111; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .diff-item { background-color: #161616; }
+    .axe-card { padding: 22px 18px; background-color: #111111; }
+    .bilan-item { padding: 20px 18px; background-color: #111111; }
+    .obstacle { padding: 22px 18px; grid-template-columns: 36px 1fr; gap: 14px; background-color: #111111; }
+    .obstacle-num { font-size: 28px; }
+    .step-body { padding-left: 0; margin-top: 8px; }
+    .step-tag { margin-left: 0; }
+    .plan-step { padding: 20px 0; }
+    .next-section { padding: 70px 20px; background-color: #0a0a0a; }
+    .next-box { padding: 22px 18px; }
+    footer { background-color: #0a0a0a; }
+  }
+  @media (prefers-color-scheme: dark) { html, body { background-color: #0a0a0a; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Bilan · Appel R1 · 25 Février 2025</div>
+  <div class="hero-title">Plan d'action <em>personnalisé</em></div>
+  <div class="hero-name">Pierre</div>
+  <p class="hero-sub">Basé sur notre échange de ce soir. Trois points précis ont été identifiés — ils expliquent à eux seuls pourquoi tu n'as pas encore le physique que tu veux.</p>
+  <div class="hero-date">Confidentiel · Document personnalisé</div>
+  <div class="scroll-hint"><span>Explorer</span><div class="scroll-line"></div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- 01 -->
+<section class="reveal">
+  <div class="section-label">01 — Ce qui se passe</div>
+  <h2 class="section-title">Tu n'as pas un problème de <em>motivation</em></h2>
+
+  <div class="bilan-grid">
+    <div class="bilan-item">
+      <div class="label">Le vrai diagnostic</div>
+      <p>Tu veux les abdos, tu veux te sentir bien dans ta peau en salle — et tu fais des efforts réels pour y arriver. Mais les efforts seuls ne suffisent pas si la méthode n'est pas juste. Ce n'est pas ta tête qui coince. C'est trois points techniques très précis.</p>
+    </div>
+    <div class="bilan-item">
+      <div class="label">Ce que ça coûte de continuer comme ça</div>
+      <p>Des séances de 2 heures qui t'épuisent, une alimentation qu'on pense bonne sans en mesurer l'effet réel, et aucune structure qui t'oblige à tenir. Résultat : tu t'arrêtes 3 mois, tu reprends, tu t'arrêtes encore. Le cycle recommence — sans vraiment avancer.</p>
+    </div>
+    <div class="bilan-item">
+      <div class="label">Ce que ça révèle</div>
+      <p>Tu as déjà prouvé que tu pouvais te donner. Tu superposais muscu et ping-pong dans la même journée. Le problème n'a jamais été l'envie — c'est que ce que tu faisais ne t'apportait pas assez de résultats pour que ça vaille l'effort perçu.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 02 -->
+<section class="reveal">
+  <div class="section-label">02 — Les 3 freins</div>
+  <h2 class="section-title">Ce qui bloque <em>précisément</em></h2>
+
+  <div class="obstacles-list">
+
+    <div class="obstacle">
+      <div class="obstacle-num">1</div>
+      <div>
+        <div class="obstacle-title">Tes séances de 2 heures te font reculer</div>
+        <p class="obstacle-desc">Passé 60 à 75 minutes, ton corps n'est plus en état de produire un stimulus musculaire efficace. Tu continues les exercices, mais les muscles ne répondent plus — tu brûles de l'énergie pour rien. Conséquence directe : tu rentres épuisé, tu n'as plus envie d'y retourner le lendemain, et tu finis par décrocher. Ce n'est pas un manque de volonté. C'est une séance trop longue qui te sabote.</p>
+      </div>
+    </div>
+
+    <div class="obstacle">
+      <div class="obstacle-num">2</div>
+      <div>
+        <div class="obstacle-title">Tu manges bien — mais probablement pas assez, ou pas au bon moment</div>
+        <p class="obstacle-desc">Le service de livraison de repas que tu utilises, c'est une bonne intention. Mais "manger équilibré" et "manger pour progresser en salle" sont deux choses différentes. Sans connaître tes apports caloriques réels et la répartition de tes macros, impossible de savoir si tu es en déficit, en maintien ou en surplus. Et selon l'objectif, chacun produit un résultat radicalement différent.</p>
+      </div>
+    </div>
+
+    <div class="obstacle">
+      <div class="obstacle-num">3</div>
+      <div>
+        <div class="obstacle-title">Aucune structure qui rend l'abandon difficile</div>
+        <p class="obstacle-desc">Quand rien n'est précis — ni le nombre de séances, ni les exercices, ni les repas — il est trop facile mentalement de sauter une séance. Il n'y a pas de friction. Pas de sentiment de "j'ai raté quelque chose". Une structure claire crée exactement cet inconfort quand tu dévies — et c'est cet inconfort qui te fait tenir.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 03 -->
+<section class="reveal">
+  <div class="section-label">03 — Les leviers</div>
+  <h2 class="section-title">Ce qu'il faut <em>changer</em></h2>
+
+  <div class="axes-grid">
+
+    <div class="axe-card">
+      <div class="axe-num">Levier 01</div>
+      <div class="axe-title">Réduire les séances à 60 minutes — et les rendre plus denses</div>
+      <div class="axe-body">Moins long ne veut pas dire moins efficace — c'est l'inverse. Une séance d'une heure bien construite produit plus de muscle qu'une séance de deux heures où tu tournes en rond la deuxième moitié. Et surtout : tu rentres avec encore de l'énergie. Tu as envie de revenir. Tu y vas plus souvent. C'est là que les résultats s'accélèrent vraiment.</div>
+    </div>
+
+    <div class="axe-card">
+      <div class="axe-num">Levier 02</div>
+      <div class="axe-title">Calibrer les apports selon ton objectif réel</div>
+      <div class="axe-body">Tu veux perdre du gras et prendre du muscle. Ces deux objectifs ont des exigences nutritionnelles précises — et opposées sur certains points. Sans connaître ton maintien calorique, ta répartition en protéines, glucides et lipides, et comment ça s'adapte à tes jours avec ou sans séance, tu ne peux pas piloter ta progression. Tu avances à l'aveugle.</div>
+    </div>
+
+    <div class="axe-card">
+      <div class="axe-num">Levier 03</div>
+      <div class="axe-title">Mettre une structure qui rend la sortie du cadre inconfortable</div>
+      <div class="axe-body">3 séances par semaine définies, des repas planifiés, des indicateurs à suivre. Quand tu rates une séance, tu le sais immédiatement — et tu le ressens. C'est ce mécanisme qui t'oblige à y retourner, même les soirs de fatigue. Pas la motivation — la structure.</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 04 -->
+<section class="reveal">
+  <div class="section-label">04 — Actions</div>
+  <h2 class="section-title">Par où <em>commencer</em></h2>
+
+  <div class="plan-steps">
+
+    <div class="plan-step">
+      <div class="step-header">
+        <div class="step-icon">⏱️</div>
+        <div class="step-title">Fixer une limite stricte de 60 minutes par séance</div>
+      </div>
+      <div class="step-body">Dès la prochaine séance. Pas 70, pas 75 — 60. Ça force à prioriser les exercices qui comptent vraiment et à éliminer ceux qui remplissent le temps. C'est le changement le plus rapide à mettre en place — et l'un des plus impactants.</div>
+      <div class="step-tag">Immédiat</div>
+    </div>
+
+    <div class="plan-step">
+      <div class="step-header">
+        <div class="step-icon">📊</div>
+        <div class="step-title">Mesurer ce que tu manges réellement</div>
+      </div>
+      <div class="step-body">Pas forcément peser chaque gramme à vie — mais pendant 1 à 2 semaines, avoir une idée précise de tes apports caloriques et protéiques réels. C'est ce chiffre qui révèle si ton alimentation soutient ton objectif ou s'y oppose.</div>
+      <div class="step-tag">Première semaine</div>
+    </div>
+
+    <div class="plan-step">
+      <div class="step-header">
+        <div class="step-icon">📅</div>
+        <div class="step-title">Définir 3 créneaux de séance fixes dans la semaine</div>
+      </div>
+      <div class="step-body">Pas "quand j'ai le temps" — des jours précis, des heures précises. Ces créneaux sont non négociables. C'est cette rigidité, au départ, qui crée l'habitude. Une fois l'habitude installée, la flexibilité peut revenir.</div>
+      <div class="step-tag">Cette semaine</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 05 -->
+<div class="diff-section reveal">
+  <div class="diff-inner">
+    <div class="section-label">05 — Ce qui change tout</div>
+    <h2 class="section-title">La différence entre <em>s'entraîner</em> et progresser</h2>
+    <p style="font-size:14px; color: var(--muted); max-width: 560px; line-height: 1.8; margin-bottom: 0;">Tu t'es entraîné. Tu as fait des efforts. Et tu n'as pas eu les résultats que tu méritais. C'est exactement ce que ce plan vise à corriger.</p>
+
+    <div class="diff-grid">
+      <div class="diff-item">
+        <div class="diff-item-title">2h de séance = moins de résultats</div>
+        <p>Plus long ne veut pas dire plus efficace. Après 60-75 min, les muscles ne répondent plus. Tu t'épuises pour rien — et tu te dégoûtes de la salle sans comprendre pourquoi.</p>
+      </div>
+      <div class="diff-item">
+        <div class="diff-item-title">Manger bien ≠ manger juste pour toi</div>
+        <p>Un repas équilibré n'est pas forcément adapté à ton objectif. Sans calibration précise, tu peux manger "sainement" pendant des mois sans progresser d'un centimètre.</p>
+      </div>
+      <div class="diff-item">
+        <div class="diff-item-title">La motivation ne suffit pas</div>
+        <p>La motivation fluctue — c'est normal. Ce qui tient sur la durée, c'est une structure précise qui rend l'abandon difficile. Pas un discours intérieur. Un cadre.</p>
+      </div>
+      <div class="diff-item">
+        <div class="diff-item-title">Sans suivi, tu recommences de zéro</div>
+        <p>Chaque fois que tu t'arrêtes et reprends, tu repars de zero. Un suivi simple empêche cette perte — et te donne une ligne directrice même dans les semaines difficiles.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SUITE -->
+<div style="background-color: #0a0a0a;">
+  <div class="next-section reveal">
+    <div class="next-icon">→</div>
+    <h2 class="next-title">La suite</h2>
+    <p class="next-body">Les 3 points qui te bloquent sont identifiés. Ce qu'il faut maintenant, c'est construire quelque chose de précis autour de ta réalité — ton planning, ton niveau actuel, ton objectif exact — pour que chaque effort que tu fais compte vraiment.</p>
+
+    <div class="next-box">
+      <strong style="color: var(--gold2); font-size: 13px; letter-spacing: 0.05em; display: block; margin-bottom: 12px;">Lors de notre prochain échange</strong>
+      On rentre dans le détail : ce que tu manges vraiment, comment sont structurées tes séances aujourd'hui, et comment adapter tout ça à tes contraintes réelles — le ping-pong, le boulot, la fatigue en fin de journée. L'objectif : que tu sortes de cet appel avec un plan qui colle à ta vie, pas à une version idéale de celle-ci.
+    </div>
+  </div>
+</div>
+
+<footer>
+  Plan élaboré sur la base de l'échange du 25 février 2025 · Pierre · Document confidentiel
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
